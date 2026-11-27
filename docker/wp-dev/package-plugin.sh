@@ -134,13 +134,13 @@ log "✓ Done: $ZIP_PATH ($SIZE)"
 #    own repository, the portal is a SEPARATE checkout and its location is an
 #    explicit parameter:
 #
-#      VELORA_PORTAL_DIR=../velora   (default — sibling checkout of the portal)
+#      VELORA_PORTAL_DIR=../velora-platform   (default — sibling checkout of the portal)
 #      VELORA_PORTAL_DIR=none        (skip publishing on purpose, exit 0)
 #
 #    If the directory is missing this step FAILS LOUDLY. A silent skip here
 #    means "I released a new plugin, and users keep downloading the old ZIP
 #    from velora.pet/downloads/" — the one failure mode nobody notices.
-VELORA_PORTAL_DIR="${VELORA_PORTAL_DIR:-$REPO_ROOT/../velora}"
+VELORA_PORTAL_DIR="${VELORA_PORTAL_DIR:-$REPO_ROOT/../velora-platform}"
 
 if [[ "$VELORA_PORTAL_DIR" == "none" ]]; then
   log "  → portal publish skipped on request (VELORA_PORTAL_DIR=none)"
@@ -156,7 +156,7 @@ else
     echo "         $ZIP_PATH" >&2
     echo "" >&2
     echo "  Point VELORA_PORTAL_DIR at your checkout of the Velora portal:" >&2
-    echo "         VELORA_PORTAL_DIR=/path/to/velora bash $0 $PLUGIN" >&2
+    echo "         VELORA_PORTAL_DIR=/path/to/velora-platform bash $0 $PLUGIN" >&2
     echo "  or skip publishing deliberately:" >&2
     echo "         VELORA_PORTAL_DIR=none bash $0 $PLUGIN" >&2
     echo "" >&2

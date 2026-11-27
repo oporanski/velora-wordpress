@@ -114,7 +114,7 @@ reachable from the internet.
 
 **The backend is in another repository.** The widgets read from the Velora API.
 For local work against local data, start the portal stack from your checkout of
-the portal (`cd ../velora && make up`), then:
+the portal (`cd ../velora-platform && make up`), then:
 
 ```bash
 make wp-seed-keys   # issues dev API keys and writes them into both plugins
@@ -167,7 +167,7 @@ article links to.
 
 | Value | Behaviour |
 |---|---|
-| unset | defaults to `../velora` — a sibling checkout of the portal |
+| unset | defaults to `../velora-platform` — a sibling checkout of the portal |
 | a path | publishes there |
 | `none` | skips publishing on purpose, prints a note, exits 0 |
 
